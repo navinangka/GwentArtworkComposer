@@ -9,12 +9,12 @@ import zlib
 
 from PIL import Image
 
-from app import App
-from bundle import write_bundle, write_metadata
-from cache import ENTRY, FOOTER, PAGE, TextureCache, card_faction, checksum
-from app import ACCENT
-from composer import ArtworkLibrary, MOD_NAME, NONE, ORIGINAL, UPLOAD, alternate_base, empty_metadata
-from mod import Artwork, GameArtwork, parse_load_order
+from gwent_artwork_composer.app import App
+from gwent_artwork_composer.bundle import write_bundle, write_metadata
+from gwent_artwork_composer.cache import ENTRY, FOOTER, PAGE, TextureCache, card_faction, checksum
+from gwent_artwork_composer.app import ACCENT
+from gwent_artwork_composer.composer import ArtworkLibrary, MOD_NAME, NONE, ORIGINAL, UPLOAD, alternate_base, empty_metadata
+from gwent_artwork_composer.mod import Artwork, GameArtwork, parse_load_order
 
 
 NOR = "gameplay/gui_new/icons/gwint/nor_test.png"
@@ -342,7 +342,7 @@ class ComposerTests(unittest.TestCase):
         self.assertEqual(set(library.prepare_import([folder / "neu_test.webp"])[0]), {NEU})
 
     def test_card_names_come_from_lz4_bundle_definitions_and_encrypted_strings(self):
-        from names import card_definitions, card_names, lz4_block, string_hash
+        from gwent_artwork_composer.names import card_definitions, card_names, lz4_block, string_hash
 
         self.assertEqual(lz4_block(b"\x44abcd\x04\x00\x10z", 13), b"abcdabcdabcdz")
         game = self.folder / "names" / "content"
@@ -391,7 +391,7 @@ class ComposerTests(unittest.TestCase):
         self.assertEqual(card_definitions([game])[1:], ({"nor_test"}, {}))
 
     def test_main_xml_selection_and_faithful_override_preserve_only_matching_cards(self):
-        from names import card_xml_catalog, faithful_xml_overrides, selected_card_data
+        from gwent_artwork_composer.names import card_xml_catalog, faithful_xml_overrides, selected_card_data
         import xml.etree.ElementTree as ET
 
         base = self.folder / "game" / "content"
@@ -444,7 +444,7 @@ class ComposerTests(unittest.TestCase):
             self.assertEqual(set(archive.namelist()), {prefix + "metadata.store", prefix + "blob0.bundle"})
 
     def test_card_moved_by_mod_xml_borrows_old_path_textures_and_exports_under_new_path(self):
-        from cache import name_hash
+        from gwent_artwork_composer.cache import name_hash
 
         moved = NOR.replace("nor_test", "nor_moved")
         library = ArtworkLibrary(
@@ -506,7 +506,7 @@ class InterfaceTests(unittest.TestCase):
         run_import.assert_called_once_with([str(folder)])
 
     def test_scan_uses_detected_folder_and_browses_only_when_needed(self):
-        import app as appmod
+        from gwent_artwork_composer import app as appmod
         from unittest import mock
 
         scanned, browsed = [], []
@@ -543,7 +543,7 @@ class InterfaceTests(unittest.TestCase):
         root = Path(self.temporary.name) / "w3"
         (root / "content").mkdir(parents=True)
         (root / "bin" / "x64_dx12").mkdir(parents=True)
-        from mod import is_game_folder
+        from gwent_artwork_composer.mod import is_game_folder
         self.assertFalse(is_game_folder(root))
         (root / "bin" / "x64_dx12" / "witcher3.exe").write_bytes(b"")
         self.assertTrue(is_game_folder(root))
@@ -728,7 +728,7 @@ class InterfaceTests(unittest.TestCase):
         self.assertIn("unused hidden", self.app.status.get())
 
     def test_main_xml_selector_rebuilds_card_list_and_warns_on_load_order_mismatch(self):
-        from names import card_xml_catalog
+        from gwent_artwork_composer.names import card_xml_catalog
 
         base = Path(self.temporary.name) / "game" / "content"
         mod = Path(self.temporary.name) / "game" / "Mods" / "modXML"
@@ -760,7 +760,7 @@ class InterfaceTests(unittest.TestCase):
         self.assertTrue(fresh.with_configuration(main_xml).in_use(NOR))
 
     def test_bundle_and_metadata_writer_round_trip_two_xml_assets(self):
-        from names import bundle_files
+        from gwent_artwork_composer.names import bundle_files
 
         files = {
             "dlc/dlcgwentfaithfulartwork/data/gameplay/items/gwent_faithful_artwork.xml":
@@ -874,7 +874,7 @@ class InterfaceTests(unittest.TestCase):
         self.assertEqual(fresh.entry(missing, "Second mod")[1].path, missing)
 
     def test_xml_donor_follows_source_xml_then_base_game_xml(self):
-        from composer import MOD_NAME, name_roots
+        from gwent_artwork_composer.composer import MOD_NAME, name_roots
 
         game = Path(self.temporary.name) / "w3"
         for name in (MOD_NAME, "modRedux"):
@@ -934,7 +934,7 @@ class InterfaceTests(unittest.TestCase):
         Image.new("RGBA", (2, 2), (9, 8, 7, 255)).save(image)
         self.select([NOR])
         upload = self.app.slot_sources.index(UPLOAD)
-        with mock.patch("app.filedialog.askopenfilename", return_value=str(image)) as ask:
+        with mock.patch("gwent_artwork_composer.app.filedialog.askopenfilename", return_value=str(image)) as ask:
             self.app.choose_slot(upload)
             self.app.choose_slot(self.app.slot_sources.index("First mod"))
             self.app.choose_slot(upload)
@@ -969,12 +969,12 @@ class InterfaceTests(unittest.TestCase):
         first = self.app.slot_sources.index("First mod")
         none = self.app.slot_sources.index(NONE)
         self.assertEqual([command for _, command in self.app.slot_actions(none)], [None, None])
-        with mock.patch("app.os.startfile") as startfile:
+        with mock.patch("gwent_artwork_composer.app.os.startfile") as startfile:
             dict(self.app.slot_actions(first))["Open image"]()
         with Image.open(startfile.call_args[0][0]) as image:
             self.assertEqual(image.convert("RGBA").getpixel((0, 0)), (230, 120, 30, 128))
         target = Path(self.temporary.name) / "saved.png"
-        with mock.patch("app.filedialog.asksaveasfilename", return_value=str(target)):
+        with mock.patch("gwent_artwork_composer.app.filedialog.asksaveasfilename", return_value=str(target)):
             dict(self.app.slot_actions(first))["Save image as..."]()
         with Image.open(target) as image:
             self.assertEqual(image.convert("RGBA").getpixel((0, 0)), (230, 120, 30, 128))
@@ -988,7 +988,7 @@ class InterfaceTests(unittest.TestCase):
         self.assertIsNone(actions["Open chosen image"])
         self.app.choose_slot(first)
         self.select([NEU])
-        with mock.patch("app.os.startfile") as startfile:
+        with mock.patch("gwent_artwork_composer.app.os.startfile") as startfile:
             dict(self.app.row_actions(event))["Open chosen image"]()
         with Image.open(startfile.call_args[0][0]) as image:
             self.assertEqual(image.convert("RGBA").getpixel((0, 0)), (10, 60, 200, 255))
@@ -1027,7 +1027,7 @@ class InterfaceTests(unittest.TestCase):
         self.app.source_filter.set("First mod")
         self.app.refresh()
         self.assertNotIn("disabled", self.app.remove_button.state())
-        with mock.patch("app.messagebox.askyesno", return_value=True):
+        with mock.patch("gwent_artwork_composer.app.messagebox.askyesno", return_value=True):
             self.app.remove_source()
         self.assertNotIn("First mod", self.app.library.providers)
         self.assertEqual(self.app.source_filter.get(), "All sources")

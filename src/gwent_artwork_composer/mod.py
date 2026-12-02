@@ -9,7 +9,7 @@ import struct
 import tempfile
 from zipfile import ZIP_DEFLATED, ZipFile
 
-from cache import TextureCache, asset_key, card_art
+from .cache import TextureCache, asset_key, card_art
 
 
 OFFICIAL_DLC = {"bob", "ep1", *(f"dlc{i}" for i in range(1, 17))}

@@ -148,25 +148,32 @@ That helps me fix things way faster.
 
 [size=5][b]License & permissions[/b][/size]
 
+The tool and its source code are released under [url=https://creativecommons.org/licenses/by-nc/4.0/]Creative Commons Attribution-NonCommercial 4.0 (CC BY-NC 4.0)[/url]. Source code: [url=https://github.com/navinangka/GwentArtworkComposer]github.com/navinangka/GwentArtworkComposer[/url]
+
 [b]You CAN:[/b]
 [list]
 [*]Use the tool for free, as much as you like.
 [*]Use the mods you export with it in your own game.
+[*]Modify the tool and share the original or your modified version.
 [*]Post screenshots and videos of your custom decks (a link back here is appreciated).
-[*]Link to this page anywhere.
+[/list]
+
+[b]If you share the tool or a modified version, you MUST:[/b]
+[list]
+[*]Credit Sameegor and link back to this page or the GitHub repository.
+[*]Link to the CC BY-NC 4.0 license.
+[*]Clearly state if you changed anything.
 [/list]
 
 [b]You CAN'T:[/b]
 [list]
-[*][b]Claim this tool as your own work.[/b] That includes renaming it, rebranding it, or removing the credits.
-[*]Re-upload the tool, or a modified version of it, to Nexus or any other site without my permission.
-[*]Sell the tool or put it behind a paywall, Patreon tier, or any other kind of payment.
-[*]Bundle it inside other mods or modpacks without asking me first.
+[*]Use, sell, or share it for commercial purposes, including paywalls, Patreon tiers, or any other kind of payment.
+[*]Remove the credits or present the original tool as your own work.
 [/list]
 
 [b]About the artwork:[/b] this tool doesn't come with any card art. Every picture you use belongs to CD PROJEKT RED or to the author of the mod it came from. A mod you export with this tool is only for your personal use. If you want to share one publicly, you need permission from every artist whose work is inside it, and you need to credit them.
 
-If you'd like to make something based on this tool, or you have an idea for working on it together, just message me. I'm happy to talk about it.
+If you'd like to work on the tool together, open an issue or pull request on GitHub, or just message me. I'm happy to talk about it.
 
 The software is provided "as is", without any warranty. Back up your mods folder if you're worried, although the tool never changes existing files.
 

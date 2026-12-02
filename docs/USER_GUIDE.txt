@@ -5,7 +5,7 @@ Build a new artwork-only mod by choosing a texture source for each Gwent
 artwork path. The EXE runs without a separate Python installation.
 Source mods and game files are never modified.
 
-1. Open GwentArtworkComposer.exe and click Scan game + mods.
+1. Open GwentArtworkComposer v<version>.exe and click Scan game + mods.
    The game folder is found automatically (last used folder, Steam
    libraries, GOG/Epic installs, common paths). A folder picker appears
    only if it is not found or the found folder cannot be scanned. The last
@@ -178,13 +178,24 @@ The ZIP is validated structurally; final priority and rendering must
 be checked in game after installation.
 
 Updating / building from source
-Change source/version.py, then run build.bat from the project root.
-It requires Python 3.12+ and the Python launcher. On the first run, it
-creates .venv and installs Pillow and PyInstaller (internet required).
-The build uses that version for the title and EXE metadata and writes
-dist\GwentArtworkComposer.exe, replacing any existing file at that path.
+Change src/gwent_artwork_composer/version.py, then run build.bat from the
+project root. It requires Python 3.12+ and the Python launcher. On the first
+run, it creates .venv and installs requirements.txt (internet required).
+The build uses that version for the title, EXE metadata and filename, writing
+dist\GwentArtworkComposer v<version>.exe plus this guide as dist\README.txt.
+It replaces the executable for the same version without removing other
+versions.
 Users need only the EXE.
-Run tests with: .venv\Scripts\python.exe -m unittest discover -s source -p test_*.py
+Run tests from the project root with: .venv\Scripts\python.exe -m unittest
 
 Format reference
 https://github.com/Systemcluster/w3edit/blob/main/w3edit-formats.md
+
+License
+Copyright (c) 2026 Sameegor. Licensed under CC BY-NC 4.0:
+https://creativecommons.org/licenses/by-nc/4.0/
+Source code: https://github.com/navinangka/GwentArtworkComposer
+You may modify and share this tool for non-commercial purposes if you credit
+the author, link to the source and license, and indicate any changes.
+Card artwork belongs to CD PROJEKT RED or the respective mod authors and is not
+covered by this license.

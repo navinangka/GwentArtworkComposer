@@ -11,10 +11,10 @@ import tempfile
 import zlib
 from zipfile import BadZipFile, ZIP_DEFLATED, ZipFile
 
-from bundle import write_bundle, write_metadata
-from cache import TextureCache
-from mod import GameArtwork, installed_artwork_mods, read_load_order
-from names import card_xml_catalog, faithful_xml_overrides, selected_card_data
+from .bundle import write_bundle, write_metadata
+from .cache import TextureCache
+from .mod import GameArtwork, installed_artwork_mods, read_load_order
+from .names import card_xml_catalog, faithful_xml_overrides, selected_card_data
 
 
 ORIGINAL = "Game original"

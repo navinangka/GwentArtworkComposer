@@ -29,15 +29,14 @@ if errorlevel 1 (
 
 ".venv\Scripts\python.exe" -c "import PIL, PyInstaller" >nul 2>&1
 if errorlevel 1 (
-    echo Installing Pillow and PyInstaller...
-    ".venv\Scripts\python.exe" -m pip install Pillow PyInstaller
+    echo Installing dependencies from requirements.txt...
+    ".venv\Scripts\python.exe" -m pip install -r requirements.txt
     if errorlevel 1 goto :error
 )
 
-".venv\Scripts\python.exe" source\build.py
+".venv\Scripts\python.exe" scripts\build.py
 if errorlevel 1 goto :error
 
-echo Build complete: dist\GwentArtworkComposer.exe
 popd
 pause
 exit /b 0

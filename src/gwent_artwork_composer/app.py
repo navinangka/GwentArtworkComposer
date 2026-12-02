@@ -13,11 +13,11 @@ import zlib
 
 from PIL import Image, ImageOps, ImageTk
 
-from cache import FACTIONS, card_faction
-from composer import ArtworkLibrary, IMAGE_TYPES, NONE, ORIGINAL, UPLOAD, alternate_base
-from dragdrop import FileDrop
-from mod import Mod, find_game_folder, remember_game_folder
-from version import __version__
+from .cache import FACTIONS, card_faction
+from .composer import ArtworkLibrary, IMAGE_TYPES, NONE, ORIGINAL, UPLOAD, alternate_base
+from .dragdrop import FileDrop
+from .mod import Mod, find_game_folder, remember_game_folder
+from .version import __version__
 
 
 BG = "#1e1f22"
@@ -1416,7 +1416,11 @@ class App(ttk.Frame):
         )
 
 
-if __name__ == "__main__":
+def main():
     root = tk.Tk()
     App(root)
     root.mainloop()
+
+
+if __name__ == "__main__":
+    main()
